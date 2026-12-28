@@ -34,3 +34,19 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/wisecow \
+            wisecow=chethannn7/wisecow:${{ github.sha }}
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/wisecow --timeout=120s
+          kubectl get pods -l app=wisecow
+
