@@ -1,5 +1,5 @@
 
-name: Build and Push Wisecow
+name: CI/CD Wisecow
 
 on:
   push:
